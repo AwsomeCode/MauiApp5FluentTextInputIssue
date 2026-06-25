@@ -13,3 +13,14 @@ Welcome to your new app.
 <div>
     <FluentLabel>This Is Fluent Label</FluentLabel>
 </div>
+
+<div>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="HandleClick">Click Me</FluentButton>
+</div>
+
+@code {
+    private void HandleClick()
+    {
+        Console.WriteLine("Button clicked!");
+    }
+}
