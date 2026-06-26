@@ -1,0 +1,57 @@
+﻿@if (_isVisible)
+{
+    <FluentDialog @ref="_dialog" Modal="true" aria-label="Alert dialog">
+        <FluentDialogBody>
+            <h3>@Title</h3>
+            <p>@Message</p>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem;">
+                <FluentButton Appearance="ButtonAppearance.Primary" OnClick="CloseAsync">OK</FluentButton>
+            </div>
+        </FluentDialogBody>
+    </FluentDialog>
+}
+
+@code {
+    private bool _isVisible;
+    private FluentDialog? _dialog;
+
+    [Parameter]
+    public string Title { get; set; } = "Alert";
+
+    [Parameter]
+    public string Message { get; set; } = "This is a Fluent UI alert dialog.";
+
+    [Parameter]
+    public EventCallback OnClosed { get; set; }
+
+    public async Task ShowAsync()
+    {
+        _isVisible = true;
+        StateHasChanged();
+        await Task.Yield();
+
+        if (_dialog is not null)
+        {
+            await _dialog.ShowAsync();
+        }
+    }
+
+    public async Task HideAsync()
+    {
+        if (_dialog is not null)
+        {
+            await _dialog.HideAsync();
+        }
+
+        _isVisible = false;
+        await OnClosed.InvokeAsync();
+        StateHasChanged();
+    }
+
+    private Task CloseAsync()
+    {
+        return HideAsync();
+    }
+}
+},{

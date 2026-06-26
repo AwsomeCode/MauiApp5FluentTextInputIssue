@@ -18,7 +18,7 @@ namespace MauiApp5
             builder.Services.AddMauiBlazorWebView();
 
             // Register FluentUI services
-            builder.Services.AddFluentUIComponents();
+            builder.Services.AddFluentUIComponents(o => o.UseGlobalOverlay = false);
 
 #if DEBUG
             builder.Services.AddBlazorWebViewDeveloperTools();

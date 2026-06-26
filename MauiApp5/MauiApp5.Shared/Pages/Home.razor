@@ -15,12 +15,28 @@ Welcome to your new app.
 </div>
 
 <div>
-    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="HandleClick">Click Me</FluentButton>
+    <FluentButton Appearance="ButtonAppearance.Primary" OnClick="HandleClick">Test My Alert Dialog</FluentButton>
 </div>
 
+<MyAlertDialog @ref="_alertDialog"
+               Title="My Alert"
+               Message="Hello from the Fluent UI dialog component."
+               OnClosed="OnDialogClosed" />
+
 @code {
-    private void HandleClick()
+    private MyAlertDialog? _alertDialog;
+
+    private async Task HandleClick()
     {
-        Console.WriteLine("Button clicked!");
+        if (_alertDialog is not null)
+        {
+            await _alertDialog.ShowAsync();
+        }
+    }
+
+    private Task OnDialogClosed()
+    {
+        Console.WriteLine("Dialog closed.");
+        return Task.CompletedTask;
     }
 }
